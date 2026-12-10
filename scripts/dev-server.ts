@@ -3,7 +3,7 @@ import { runBuild, watchAndRebuild } from "./build";
 
 const distRoot = path.join(process.cwd(), "dist");
 // Set from the "config" block in package.json, which the runner exports as npm_package_config_*.
-const port = Number(process.env.PORT || process.env.npm_package_config_dev_server_port) || 3100;
+const port = Number(process.env.PORT || process.env.npm_package_config_dev_server_port) || 3200;
 
 await runBuild("development");
 watchAndRebuild("development");

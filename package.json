@@ -3,7 +3,7 @@
   "version": "0.0.1",
   "license": "MIT",
   "config": {
-    "dev_server_port": "3100"
+    "dev_server_port": "3200"
   },
   "scripts": {
     "build": "bun run scripts/build.ts --mode production",

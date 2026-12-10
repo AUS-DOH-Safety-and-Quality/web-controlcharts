@@ -31,6 +31,6 @@ bun install
 bun run start
 ```
 
-This builds the app and serves it at `http://localhost:3100/`, rebuilding as you edit.
+This builds the app and serves it at `http://localhost:3200/`, rebuilding as you edit.
 
 To produce a production build in `dist`, use `bun run build`.
