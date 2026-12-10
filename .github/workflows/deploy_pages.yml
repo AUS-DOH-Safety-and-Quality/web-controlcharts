@@ -1,8 +1,10 @@
 name: Build and Deploy Web App to GitHub Pages
 
+# Pages serves a single site, so every run builds both branches: main at the
+# site root and dev under /dev/.
 on:
   push:
-    branches: main
+    branches: [main, dev]
   workflow_dispatch:
 
 permissions:
@@ -18,16 +20,37 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout main
         uses: actions/checkout@v7
+        with:
+          ref: main
+          path: main
+
+      - name: Checkout dev
+        uses: actions/checkout@v7
+        with:
+          ref: dev
+          path: dev
 
       - uses: oven-sh/setup-bun@v2
 
-      - name: Install dependencies
-        run: bun install
+      - name: Build web app (main)
+        working-directory: main
+        run: |
+          bun install
+          bun run build
 
-      - name: Build web app (production)
-        run: bun run build
+      - name: Build test web app (dev)
+        working-directory: dev
+        run: |
+          bun install
+          bun run build
+
+      - name: Assemble site
+        run: |
+          mkdir -p _site/dev
+          cp -r main/dist/. _site/
+          cp -r dev/dist/. _site/dev/
 
       - name: Configure Pages
         uses: actions/configure-pages@v6
@@ -35,7 +58,7 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          path: dist
+          path: _site
 
   deploy:
     needs: build
