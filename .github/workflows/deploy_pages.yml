@@ -1,72 +1,43 @@
 name: Build and Deploy Web App to GitHub Pages
 
-# Pages serves a single site, so every run builds both branches: main at the
-# site root and dev under /dev/.
+# Each branch deploys only its own folder on the gh-pages branch: main at the
+# site root and dev under /dev/. The Pages source must be set to gh-pages.
 on:
   push:
     branches: [main, dev]
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
+# Serialised, as both branches push to gh-pages.
 concurrency:
-  group: pages
-  cancel-in-progress: true
+  group: pages-deploy
+  cancel-in-progress: false
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout main
+      - name: Checkout
         uses: actions/checkout@v7
-        with:
-          ref: main
-          path: main
-
-      - name: Checkout dev
-        uses: actions/checkout@v7
-        with:
-          ref: dev
-          path: dev
 
       - uses: oven-sh/setup-bun@v2
 
-      - name: Build web app (main)
-        working-directory: main
-        run: |
-          bun install
-          bun run build
+      - name: Install dependencies
+        run: bun install
 
-      - name: Build test web app (dev)
-        working-directory: dev
-        run: |
-          bun install
-          bun run build
+      - name: Build web app
+        run: bun run build
 
-      - name: Assemble site
-        run: |
-          mkdir -p _site/dev
-          cp -r main/dist/. _site/
-          cp -r dev/dist/. _site/dev/
+      - name: Disable Jekyll
+        run: touch dist/.nojekyll
 
-      - name: Configure Pages
-        uses: actions/configure-pages@v6
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: _site
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: https://aus-doh-safety-and-quality.github.io/web-controlcharts/
-    steps:
       - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          branch: gh-pages
+          folder: dist
+          target-folder: ${{ github.ref_name == 'main' && '.' || 'dev' }}
+          clean: true
+          clean-exclude: ${{ github.ref_name == 'main' && 'dev' || '' }}
