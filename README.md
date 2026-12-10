@@ -12,15 +12,10 @@ The page also works offline: save `index.html` and open it directly, no server n
 
 ## Initialising the Development Environment
 
-The repo uses submodules to include the [`PowerBI-SPC`](https://github.com/AUS-DOH-Safety-and-Quality/PowerBI-SPC) and [`PowerBI-Funnels`](https://github.com/AUS-DOH-Safety-and-Quality/PowerBI-Funnels) sources, so be sure to clone those when setting a local copy of the repo:
+The repo consumes [`PowerBI-SPC`](https://github.com/AUS-DOH-Safety-and-Quality/PowerBI-SPC) and [`PowerBI-Funnels`](https://github.com/AUS-DOH-Safety-and-Quality/PowerBI-Funnels) as GitHub dependencies pinned to commits in `package.json`, so a normal clone and install is all that is needed:
 
 ```bash
-git clone --recursive https://github.com/AUS-DOH-Safety-and-Quality/web-controlcharts
-```
-
-The dependencies for the submodules are also included in the main `package.json` file, so you can install them all at once:
-
-```bash
+git clone https://github.com/AUS-DOH-Safety-and-Quality/web-controlcharts
 cd web-controlcharts
 bun install
 ```

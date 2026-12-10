@@ -14,26 +14,18 @@
     "watch": "bun run scripts/build.ts --mode development --watch"
   },
   "dependencies": {
-    "d3-array": "^3.2.4",
-    "d3-axis": "^3.0.0",
-    "d3-drag": "^3.0.0",
-    "d3-scale": "^4.0.2",
     "d3-selection": "^3.0.0",
-    "d3-shape": "^3.2.0"
+    "powerbi-funnels": "github:AUS-DOH-Safety-and-Quality/PowerBI-Funnels#bd3ac65",
+    "powerbi-spc": "github:AUS-DOH-Safety-and-Quality/PowerBI-SPC#b821ee8"
   },
   "devDependencies": {
-    "@types/bun": "^1.3.14",
-    "@types/d3-array": "^3.2.2",
-    "@types/d3-axis": "^3.0.6",
-    "@types/d3-drag": "^3.0.7",
-    "@types/d3-scale": "^4.0.9",
-    "@types/d3-selection": "^3.0.11",
-    "@types/d3-shape": "^3.1.8",
-    "@types/node": "^26.2.0",
-    "@typescript-eslint/parser": "^8.67.0",
-    "eslint": "^9.39.1",
-    "globals": "^17.11.0",
-    "powerbi-visuals-api": "~5.1.0",
-    "typescript": "^5.9.3"
+    "@types/bun": "^1.4.2",
+    "@types/d3-selection": "^3.0.12",
+    "@types/node": "^26.6.5",
+    "@typescript-eslint/parser": "^8.71.1",
+    "eslint": "^10.12.0",
+    "globals": "^17.13.0",
+    "powerbi-visuals-api": "5.1.0",
+    "typescript": "6.0.3"
   }
 }
