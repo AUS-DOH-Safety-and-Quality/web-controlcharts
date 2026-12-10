@@ -156,11 +156,6 @@ ul { margin: 0; padding: 0; }
 
 .settings-actions .btn { flex: 1; }
 
-.sideload { padding: 12px 16px; }
-.sideload h2 { font-size: 14px; font-weight: 500; margin: 0; color: var(--muted); }
-.sideload a { color: var(--primary); text-decoration: none; }
-.sideload a:hover { text-decoration: underline; }
-
 
 .app-main {
     display: flex; 
@@ -450,16 +445,10 @@ select.ms-Dropdown:focus { box-shadow: var(--focus); border-color: transparent; 
 }
 .btn-primary:hover { filter: brightness(1.03); }
 
-.actions { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-start; min-width: 0; }
-
-/* Scrollbar (Chromium-based Office host) */
+/* Scrollbar */
 *::-webkit-scrollbar { width: 10px; height: 10px; }
 *::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--muted) 30%, transparent); border-radius: 999px; }
 *::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--muted) 45%, transparent); }
-
-/* Keep legacy sections presentable if shown */
-.ms-welcome__main { padding: 12px 16px; }
-.ms-welcome__main > h2 { margin: 0; color: var(--muted); }
 
 /* Preview area */
 .preview-card {

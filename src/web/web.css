@@ -57,18 +57,6 @@ html, body { height: 100%; }
 .page-title-wrap { flex: 1; min-width: 0; }
 .page-title { margin: 0; font-size: 18px; font-weight: 650; }
 .page-subtitle { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
-.page-link {
-    font-size: 13px;
-    color: var(--primary);
-    text-decoration: none;
-    white-space: nowrap;
-}
-.page-link:hover { text-decoration: underline; }
-.page-links {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-}
 .storage-control {
     display: inline-flex;
     align-items: center;

@@ -9,28 +9,6 @@ const distRoot = path.join(repoRoot, "dist");
 
 const isIgnoredAsset = (name: string) => name === "dummy_data.xlsx" || name.startsWith("~$");
 
-// Generated next to taskpane.html so its relative asset paths keep resolving.
-const webTaskpanePath = path.join(repoRoot, "src/taskpane/taskpane-web.html");
-const officeJsTag = /<script[^>]*appsforoffice\.microsoft\.com[^>]*>\s*<\/script>/;
-
-// Swaps Office.js for the page-integration shim; taskpane.html is otherwise untouched.
-async function writeWebTaskpane(): Promise<void> {
-  const source = await fs.readFile(path.join(repoRoot, "src/taskpane/taskpane.html"), "utf-8");
-  if (!officeJsTag.test(source)) {
-    throw new Error("Could not find the Office.js script tag in taskpane.html");
-  }
-  const generated = source.replace(
-    officeJsTag,
-    '<script type="module" src="../web/embed.ts"></script>'
-  );
-
-  // Watch mode watches src/, so only write when the contents actually change.
-  const existing = await fs.readFile(webTaskpanePath, "utf-8").catch(() => null);
-  if (existing !== generated) {
-    await fs.writeFile(webTaskpanePath, generated);
-  }
-}
-
 const mimeTypes: Record<string, string> = {
   ".png": "image/png",
   ".svg": "image/svg+xml",
@@ -102,7 +80,7 @@ function extractAssets(html: string): {
 // subresource fetch is cross-origin and gets blocked, so this removes them all.
 async function inlineWebApp(): Promise<void> {
   const indexPath = path.join(distRoot, "index.html");
-  const taskpaneHtml = await fs.readFile(path.join(distRoot, "taskpane-web.html"), "utf-8");
+  const taskpaneHtml = await fs.readFile(path.join(distRoot, "taskpane.html"), "utf-8");
   const taskpane = extractAssets(taskpaneHtml);
 
   const body = taskpane.html.match(/<body([^>]*)>([\s\S]*)<\/body>/);
@@ -143,13 +121,11 @@ async function inlineWebApp(): Promise<void> {
 
 export async function runBuild(mode: BuildMode): Promise<void> {
   await fs.rm(distRoot, { recursive: true, force: true });
-  await writeWebTaskpane();
 
   const result = await Bun.build({
-    entrypoints: [
-      "src/web/index.html",
-      "src/taskpane/taskpane-web.html",
-    ].map((entry) => path.join(repoRoot, entry)),
+    entrypoints: ["src/web/index.html", "src/taskpane/taskpane.html"].map((entry) =>
+      path.join(repoRoot, entry)
+    ),
     outdir: distRoot,
     sourcemap: "linked",
     minify: mode === "production",

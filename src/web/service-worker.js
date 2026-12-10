@@ -1,10 +1,10 @@
-const cacheName = "excel-control-charts-v6";
+const cacheName = "web-controlcharts-v7";
 const appShell = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./assets/spc_excel_add_in_logo_192_192.png",
-  "./assets/spc_excel_add_in_logo_512_512.png",
+  "./assets/spc_logo_192_192.png",
+  "./assets/spc_logo_512_512.png",
 ];
 
 self.addEventListener("install", (event) => {

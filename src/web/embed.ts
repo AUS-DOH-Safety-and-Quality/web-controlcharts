@@ -1,12 +1,11 @@
-// Moves the taskpane's chart into the page's own column and keeps it refreshing.
-// Imports office-shim for its side effects, which also guarantees it installs first.
-import { afterReady, resolveHost } from "./office-shim";
+// Moves the panel's chart into the page's own column and keeps it refreshing.
+import { afterPanelReady, resolveHost } from "./host-api";
 
 const renderDebounceMs = 120;
 
 /** Parks the panel's own preview and action controls off-screen, still measurable. */
 const embedStyles = `
-  .preview-card, .actions {
+  .preview-card {
     position: absolute !important;
     left: -10000px;
     top: 0;
@@ -24,7 +23,7 @@ function debounce(callback: () => void, delay: number): () => void {
   };
 }
 
-afterReady(() => {
+afterPanelReady(() => {
   const chartHost = resolveHost().getChartHost();
   const previewContainer = document.getElementById("preview-container");
 

@@ -183,8 +183,8 @@ async function openFiles(files: FileList | null): Promise<void> {
   }
 }
 
-/** Backs the Office.js shim running inside the taskpane frame. */
-const excelHost: WorkbookHost = {
+/** Backs the chart panel running inside the embedded frame. */
+const workbookHost: WorkbookHost = {
   listWorksheets: () => workbook.sheets.map((sheet) => sheet.name),
   getActiveWorksheet: () => workbook.activeSheet,
   onWorksheetActivated: (handler) => worksheetActivationHandlers.add(handler),
@@ -222,12 +222,9 @@ const excelHost: WorkbookHost = {
     const filename = `${chartType}_data_${sourceWorksheet}`.replaceAll(/[^a-z0-9_-]/gi, "_");
     download(new Blob([csv], { type: "text/csv;charset=utf-8" }), `${filename}.csv`);
   },
-  // The chart is already live on the page, so the Excel "insert a picture" action
-  // maps to handing the user the same image as a file.
-  addImage: () => downloadSvg(),
 };
 
-window.__excelHost = excelHost;
+window.__workbookHost = workbookHost;
 
 /** The taskpane keeps the inactive chart type's container hidden. */
 function currentSvg(): SVGSVGElement | null {
@@ -366,16 +363,16 @@ function makeResizable(handle: HTMLElement, target: HTMLElement, options: Resize
 makeResizable(resizeWorkbookHandle, workbookColumn, {
   min: 260,
   max: 640,
-  storageKey: "excel-control-charts:workbook-width",
+  storageKey: "web-controlcharts:workbook-width",
 });
 makeResizable(resizePanelHandle, taskpanePanel, {
   min: 300,
   max: 640,
   invert: true,
-  storageKey: "excel-control-charts:panel-width",
+  storageKey: "web-controlcharts:panel-width",
 });
 
-const panelStorageKey = "excel-control-charts:panel-collapsed";
+const panelStorageKey = "web-controlcharts:panel-collapsed";
 
 function setPanelCollapsed(collapsed: boolean): void {
   taskpanePanel.classList.toggle("taskpane-panel--collapsed", collapsed);
@@ -438,13 +435,13 @@ localStorageToggle.onchange = () => {
     saveWorkbook(workbook);
   }
   taskpaneFrame.contentWindow?.postMessage(
-    { type: "excel-control-charts:local-storage", enabled: localStorageToggle.checked },
+    { type: "web-controlcharts:local-storage", enabled: localStorageToggle.checked },
     "*"
   );
 };
 
 window.addEventListener("message", (event) => {
-  if (event.data?.type !== "excel-control-charts:local-storage") {
+  if (event.data?.type !== "web-controlcharts:local-storage") {
     return;
   }
   setLocalStorageEnabled(event.data.enabled === true);
@@ -485,5 +482,5 @@ function mountTaskpane(): void {
   doc.body.appendChild(script);
 }
 
-// Mounted last so the shim inside the frame always finds `window.__excelHost`.
+// Mounted last so the panel inside the frame always finds `window.__workbookHost`.
 mountTaskpane();

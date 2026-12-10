@@ -1,6 +1,3 @@
-<!-- Copyright (c) Microsoft Corporation. All rights reserved. Licensed under the MIT License. -->
-<!-- This file shows how to design a first-run page that provides a welcome screen to the user about the features of the add-in. -->
-
 <!DOCTYPE html>
 <html>
 
@@ -8,35 +5,25 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Excel Control Charts</title>
+    <title>Control Charts</title>
 
-    <!-- Office JavaScript API -->
-    <script type="text/javascript" src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
-
-    
-    <!-- Template styles -->
     <link href="taskpane.css" rel="stylesheet" type="text/css" />
     <script type="module" src="./taskpane.ts"></script>
+    <script type="module" src="../web/embed.ts"></script>
 </head>
 
 <body class="app-root">
 
 <header class="app-header">
-    <img class="app-logo" width="64" height="64" src="../../assets/spc_excel_add_in_logo_300_300.png" alt="Excel Control Charts logo" />
+    <img class="app-logo" width="64" height="64" src="../../assets/spc_logo_300_300.png" alt="Control Charts logo" />
     <div class="app-title-wrap">
-        <h1 class="app-title">Excel Control Charts</h1>
-        <p class="app-subtitle">Create SPC and Funnel charts in Excel</p>
+        <h1 class="app-title">Control Charts</h1>
+        <p class="app-subtitle">Create SPC and Funnel charts in your browser</p>
     </div>
     <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false" aria-label="Switch to dark mode">
         <span id="theme-toggle-label" class="theme-toggle__label">Dark mode</span>
     </button>
 </header>
-
-
-<section id="sideload-msg" class="sideload">
-    <h2>Please <a target="_blank" href="https://learn.microsoft.com/office/dev/add-ins/testing/test-debug-office-add-ins#sideload-an-office-add-in-for-testing">sideload</a> your add-in to see the app.</h2>
-</section>
-
 
 
 <!-- Main form area -->
@@ -210,11 +197,6 @@
     <div id="spc-date-settings-grid" class="form-grid"></div>
 </details>
                 </section>
-</div>
-
-<!-- Div that contains the Create plot button -->
-<div class="actions">
-    <button class="btn btn-primary" id="create-plot" disabled>Create plot</button>
 </div>
 
 <div class="preview-card">

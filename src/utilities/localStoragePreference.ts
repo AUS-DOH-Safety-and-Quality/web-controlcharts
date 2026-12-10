@@ -1,11 +1,11 @@
-const preferenceKey = "excel-control-charts:save-local-data";
+const preferenceKey = "web-controlcharts:save-local-data";
 
 const managedStorageKeys = [
-  "excel-control-charts:workbook",
-  "excel-control-charts:workbook-width",
-  "excel-control-charts:panel-width",
-  "excel-control-charts:panel-collapsed",
-  "excel-control-charts-theme",
+  "web-controlcharts:workbook",
+  "web-controlcharts:workbook-width",
+  "web-controlcharts:panel-width",
+  "web-controlcharts:panel-collapsed",
+  "web-controlcharts-theme",
 ];
 
 export function isLocalStorageEnabled(): boolean {

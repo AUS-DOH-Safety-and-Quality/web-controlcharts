@@ -18,9 +18,7 @@ export default [
         ...globals.browser,
         ...globals.node,
         ...globals.bunBuiltin,
-        "NodeJS": true,
-        "Office": "readonly",
-        "Excel": "readonly"
+        "NodeJS": true
       }
     }
   }

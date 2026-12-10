@@ -6,7 +6,7 @@ export const MIN_COLUMNS = 6;
 
 export interface Sheet {
   name: string;
-  /** Name the shim reports for this sheet's single table. */
+  /** Name of this sheet's single table. */
   tableName: string;
   /** Column headers; a blank header hides the column from the table. */
   header: string[];
@@ -93,8 +93,8 @@ export function hasTable(sheet: Sheet): boolean {
   return indices.length > 0 && tableRowCount(sheet, indices) > 0;
 }
 
-// Cells come out of the grid as strings; Excel hands the taskpane numbers for
-// numeric cells and strings otherwise (dates included), so mirror that coercion.
+// Cells come out of the grid as strings; the panel expects numbers for numeric
+// cells and strings otherwise (dates included), so mirror that coercion.
 export function coerceCell(raw: string): CellValue {
   const trimmed = raw.trim();
   if (trimmed === "") {
@@ -218,7 +218,7 @@ export function createWorkbook(): Workbook {
   return { sheets: [sheet], activeSheet: sheet.name };
 }
 
-const storageKey = "excel-control-charts:workbook";
+const storageKey = "web-controlcharts:workbook";
 const maxStoredWorkbookBytes = 1_500_000;
 let scheduledSave: number | undefined;
 
