@@ -46,6 +46,44 @@ const taskpaneFrame = element<HTMLIFrameElement>("taskpane-frame");
 const resizeWorkbookHandle = element("resize-workbook");
 const resizePanelHandle = element("resize-panel");
 const localStorageToggle = element<HTMLInputElement>("local-storage-toggle");
+const dialog = element<HTMLDialogElement>("app-dialog");
+
+interface DialogOptions {
+  title: string;
+  message: string;
+  confirmText?: string;
+  /** `null` hides the cancel button, for messages that need no decision. */
+  cancelText?: string | null;
+  danger?: boolean;
+}
+
+/** Resolves true when confirmed, false when cancelled, dismissed or closed with Escape. */
+function showDialog(options: DialogOptions): Promise<boolean> {
+  const cancel = element<HTMLButtonElement>("app-dialog-cancel");
+  const confirm = element<HTMLButtonElement>("app-dialog-confirm");
+  element("app-dialog-title").textContent = options.title;
+  element("app-dialog-message").textContent = options.message;
+  cancel.hidden = options.cancelText === null;
+  cancel.textContent = options.cancelText ?? "Cancel";
+  confirm.textContent = options.confirmText ?? "OK";
+  confirm.classList.toggle("btn--danger", options.danger === true);
+  confirm.classList.toggle("btn--primary", options.danger !== true);
+
+  return new Promise((resolve) => {
+    dialog.addEventListener("close", () => resolve(dialog.returnValue === "confirm"), {
+      once: true,
+    });
+    dialog.returnValue = "";
+    dialog.showModal();
+  });
+}
+
+// Clicks on the backdrop land on the dialog itself; the form fills the rest of it.
+dialog.addEventListener("click", (event) => {
+  if (event.target === dialog) {
+    dialog.close();
+  }
+});
 
 function storedValue(key: string): string | null {
   if (!isLocalStorageEnabled()) {
@@ -137,7 +175,11 @@ function renameSheet(name: string): void {
     return;
   }
   if (workbook.sheets.some((sheet) => sheet.name === next)) {
-    window.alert(`A sheet named "${next}" already exists.`);
+    void showDialog({
+      title: "Sheet name in use",
+      message: `A sheet named "${next}" already exists.`,
+      cancelText: null,
+    });
     return;
   }
   getSheet(workbook, name).name = next;
@@ -149,13 +191,23 @@ function renameSheet(name: string): void {
   persist();
 }
 
-function deleteSheet(): void {
+async function deleteSheet(): Promise<void> {
   if (workbook.sheets.length === 1) {
-    window.alert("A workbook needs at least one sheet.");
+    await showDialog({
+      title: "Can't delete sheet",
+      message: "A workbook needs at least one sheet.",
+      cancelText: null,
+    });
     return;
   }
   const name = workbook.activeSheet;
-  if (!window.confirm(`Delete sheet "${name}"?`)) {
+  const confirmed = await showDialog({
+    title: "Delete sheet",
+    message: `Delete "${name}"? This can't be undone.`,
+    confirmText: "Delete",
+    danger: true,
+  });
+  if (!confirmed) {
     return;
   }
   workbook.sheets = workbook.sheets.filter((sheet) => sheet.name !== name);
@@ -178,7 +230,11 @@ async function openFiles(files: FileList | null): Promise<void> {
       imported = await readFileSheets(file);
     } catch (error) {
       console.error(error);
-      window.alert(`Could not open "${file.name}". Check that it is a valid CSV, TSV, text or .xlsx file.`);
+      await showDialog({
+        title: "Could not open file",
+        message: `"${file.name}" is not a valid CSV, TSV, text or .xlsx file.`,
+        cancelText: null,
+      });
       continue;
     }
     for (const { name: sheetName, rows } of imported) {
@@ -410,7 +466,7 @@ togglePanel.onclick = () => {
 
 element("add-rows").onclick = () => grid.grow(20, 0);
 element("add-column").onclick = () => grid.grow(0, 1);
-element("delete-sheet").onclick = deleteSheet;
+element("delete-sheet").onclick = () => void deleteSheet();
 element("load-sample").onclick = () => {
   const sheet = sampleSheet();
   sheet.name = uniqueSheetName(workbook, sheet.name);

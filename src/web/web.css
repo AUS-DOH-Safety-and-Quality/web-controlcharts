@@ -15,6 +15,7 @@
     --border: #c2cbd9;
     --primary: #2563eb;
     --primary-foreground: #ffffff;
+    --danger: #dc2626;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -27,6 +28,7 @@
         --border: #1f2937;
         --primary: #3b82f6;
         --primary-foreground: #0b0f17;
+        --danger: #ef4444;
         --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
     }
 }
@@ -223,6 +225,40 @@ body.resizing * {
 }
 .btn:hover { border-color: var(--primary); }
 .btn:active { transform: translateY(1px); }
+.btn[hidden] { display: none; }
+.btn--primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--primary-foreground);
+}
+.btn--danger {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: #ffffff;
+}
+.btn--danger:hover { border-color: var(--danger); filter: brightness(1.08); }
+
+.dialog {
+    width: min(420px, calc(100vw - 32px));
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--font-stack);
+    box-shadow: var(--shadow-md);
+}
+.dialog::backdrop { background: rgba(15, 23, 42, 0.45); }
+.dialog__form {
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.dialog__title { margin: 0; font-size: 16px; font-weight: 650; }
+.dialog__message { margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.dialog__actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
 
 .sheet-tabs {
     display: flex;

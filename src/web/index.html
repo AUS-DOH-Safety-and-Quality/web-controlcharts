@@ -90,6 +90,17 @@
 
 </main>
 
+<dialog id="app-dialog" class="dialog" aria-labelledby="app-dialog-title" aria-describedby="app-dialog-message">
+    <form method="dialog" class="dialog__form">
+        <h2 id="app-dialog-title" class="dialog__title"></h2>
+        <p id="app-dialog-message" class="dialog__message"></p>
+        <div class="dialog__actions">
+            <button type="submit" value="cancel" class="btn" id="app-dialog-cancel">Cancel</button>
+            <button type="submit" value="confirm" class="btn btn--primary" id="app-dialog-confirm" autofocus>OK</button>
+        </div>
+    </form>
+</dialog>
+
 </body>
 
 </html>
