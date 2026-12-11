@@ -16,7 +16,8 @@
   "dependencies": {
     "d3-selection": "^3.0.0",
     "powerbi-funnels": "github:AUS-DOH-Safety-and-Quality/PowerBI-Funnels#bd3ac65",
-    "powerbi-spc": "github:AUS-DOH-Safety-and-Quality/PowerBI-SPC#b821ee8"
+    "powerbi-spc": "github:AUS-DOH-Safety-and-Quality/PowerBI-SPC#b821ee8",
+    "read-excel-file": "^9.3.25"
   },
   "devDependencies": {
     "@types/bun": "^1.4.2",

@@ -3,7 +3,7 @@ Web application to create SPC and funnel plots in the browser
 
 **https://aus-doh-safety-and-quality.github.io/web-controlcharts/**
 
-Type into cells, paste from Excel, or drop a CSV to load data — a sample dataset is included. Pick a
+Type into cells, paste from Excel, or drop a CSV or Excel (.xlsx) file to load data — a sample dataset is included. Pick a
 category and numerator column and the chart draws itself, updating live as you edit. Download it as
 SVG or PNG. Everything runs in the browser — no data leaves your machine, and your workbook is saved
 locally between visits.

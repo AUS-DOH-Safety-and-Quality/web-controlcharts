@@ -15,6 +15,7 @@ import {
   uniqueSheetName,
   type Workbook,
 } from "./workbook";
+import { readXlsx, type ImportedSheet } from "./xlsx";
 
 const workbook: Workbook = loadWorkbook();
 const worksheetActivationHandlers = new Set<() => void>();
@@ -161,19 +162,33 @@ function deleteSheet(): void {
   selectSheet(workbook.sheets[0].name);
 }
 
+async function readFileSheets(file: File): Promise<ImportedSheet[]> {
+  if (/\.xlsx$/i.test(file.name)) {
+    return readXlsx(file);
+  }
+  const rows = parseDelimited(await file.text());
+  return rows.length === 0 ? [] : [{ name: file.name.replace(/\.[^.]+$/, ""), rows }];
+}
+
 async function openFiles(files: FileList | null): Promise<void> {
   let selectedSheetName: string | undefined;
   for (const file of Array.from(files ?? [])) {
-    const rows = parseDelimited(await file.text());
-    if (rows.length === 0) {
+    let imported: ImportedSheet[];
+    try {
+      imported = await readFileSheets(file);
+    } catch (error) {
+      console.error(error);
+      window.alert(`Could not open "${file.name}". Check that it is a valid CSV, TSV, text or .xlsx file.`);
       continue;
     }
-    const name = uniqueSheetName(workbook, file.name.replace(/\.[^.]+$/, "").slice(0, 31));
-    const sheet = createSheet(name);
-    loadRows(sheet, rows);
-    workbook.sheets.push(sheet);
-    workbook.activeSheet = name;
-    selectedSheetName = name;
+    for (const { name: sheetName, rows } of imported) {
+      const name = uniqueSheetName(workbook, sheetName.slice(0, 31));
+      const sheet = createSheet(name);
+      loadRows(sheet, rows);
+      workbook.sheets.push(sheet);
+      workbook.activeSheet = name;
+      selectedSheetName = name;
+    }
   }
   renderTabs();
   grid.render(activeSheet());
