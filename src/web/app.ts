@@ -47,6 +47,7 @@ const resizeWorkbookHandle = element("resize-workbook");
 const resizePanelHandle = element("resize-panel");
 const localStorageToggle = element<HTMLInputElement>("local-storage-toggle");
 const dialog = element<HTMLDialogElement>("app-dialog");
+const dialogForm = dialog.querySelector("form") as HTMLFormElement;
 
 interface DialogOptions {
   title: string;
@@ -70,8 +71,19 @@ function showDialog(options: DialogOptions): Promise<boolean> {
   confirm.classList.toggle("btn--primary", options.danger !== true);
 
   return new Promise((resolve) => {
-    dialog.addEventListener("close", () => resolve(dialog.returnValue === "confirm"), {
-      once: true,
+    const listeners = new AbortController();
+    const settle = (confirmed: boolean) => {
+      listeners.abort();
+      resolve(confirmed);
+    };
+    // Buttons settle on submit; Escape and backdrop clicks only produce a close event.
+    dialogForm.addEventListener(
+      "submit",
+      (event) => settle((event as SubmitEvent).submitter?.getAttribute("value") === "confirm"),
+      { signal: listeners.signal }
+    );
+    dialog.addEventListener("close", () => settle(dialog.returnValue === "confirm"), {
+      signal: listeners.signal,
     });
     dialog.returnValue = "";
     dialog.showModal();
