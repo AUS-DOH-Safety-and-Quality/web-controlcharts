@@ -1,0 +1,42 @@
+name: Deploy dev test site
+
+# Publishes the dev build to /dev/ on the gh-pages branch and leaves the main
+# site untouched. The Pages source must be set to the gh-pages branch.
+on:
+  push:
+    branches: [dev]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Serialised with the main deploy, as both push to gh-pages.
+concurrency:
+  group: gh-pages-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages-dev
+      url: https://aus-doh-safety-and-quality.github.io/web-controlcharts/dev/
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - uses: oven-sh/setup-bun@v2
+
+      - name: Install dependencies
+        run: bun install
+
+      - name: Build web app (test)
+        run: bun run build
+
+      - name: Deploy to GitHub Pages
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          branch: gh-pages
+          folder: dist
+          target-folder: dev
+          clean: true

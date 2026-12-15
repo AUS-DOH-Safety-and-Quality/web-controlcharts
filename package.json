@@ -1,0 +1,32 @@
+{
+  "name": "web-controlcharts",
+  "version": "0.0.1",
+  "license": "MIT",
+  "config": {
+    "dev_server_port": "3200"
+  },
+  "scripts": {
+    "build": "bun run scripts/build.ts --mode production",
+    "build:dev": "bun run scripts/build.ts --mode development",
+    "start": "bun run scripts/dev-server.ts",
+    "lint": "bun x eslint src scripts",
+    "lint:fix": "bun x eslint src scripts --fix",
+    "watch": "bun run scripts/build.ts --mode development --watch"
+  },
+  "dependencies": {
+    "d3-selection": "^3.0.0",
+    "powerbi-funnels": "github:AUS-DOH-Safety-and-Quality/PowerBI-Funnels#bd3ac65",
+    "powerbi-spc": "github:AUS-DOH-Safety-and-Quality/PowerBI-SPC#b821ee8",
+    "read-excel-file": "^9.3.25"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.2",
+    "@types/d3-selection": "^3.0.12",
+    "@types/node": "^26.6.5",
+    "@typescript-eslint/parser": "^8.71.1",
+    "eslint": "^10.12.0",
+    "globals": "^17.13.0",
+    "powerbi-visuals-api": "5.1.0",
+    "typescript": "6.0.3"
+  }
+}
